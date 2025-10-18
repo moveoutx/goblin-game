@@ -1,0 +1,104 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill="%23ff6b6b" d="M16 2L2 16l4 4 10-10 10 10 4-4z"/><path fill="%23cc0000" d="M16 2L2 16l4 4 10-10"/></svg>'), auto;
+}
+
+.game-container {
+    text-align: center;
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 2rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.score { color: #27ae60; }
+.misses { color: #2c3e50; }
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 80px);
+    grid-template-rows: repeat(4, 80px);
+    gap: 10px;
+    margin: 0 auto 2rem;
+}
+
+.cell {
+    width: 80px;
+    height: 80px;
+    background: #ecf0f1;
+    border: 2px solid #bdc3c7;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: inherit;
+    font-size: 2rem;
+    transition: all 0.2s;
+}
+
+.cell:hover {
+    background: #d5dbdb;
+    transform: scale(1.05);
+}
+
+.goblin {
+    font-size: 3rem;
+    animation: appear 0.3s;
+}
+
+@keyframes appear {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+.instructions {
+    color: #7f8c8d;
+    margin-bottom: 1rem;
+}
+
+.game-over {
+    display: none;
+    background: #e74c3c;
+    color: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+}
+
+.game-over button {
+    background: #2c3e50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+.game-over button:hover {
+    background: #34495e;
+}
