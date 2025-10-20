@@ -1,3 +1,5 @@
+import goblinImage from '../assets/goblin.png';
+
 export class Goblin {
     constructor() {
         this.currentCell = null;
@@ -6,9 +8,10 @@ export class Goblin {
     }
 
     createElement() {
-        this.element = document.createElement('div');
+        this.element = document.createElement('img');
+        this.element.src = goblinImage;
         this.element.className = 'goblin';
-        this.element.innerHTML = '👺';
+        this.element.alt = 'Goblin';
     }
 
     showInCell(cell) {

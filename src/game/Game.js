@@ -13,7 +13,6 @@ export class Game {
         this.maxMissed = 5;
         this.currentGoblinTimeout = null;
         this.lastGoblinPosition = null;
-        this.currentGoblinCell = null;
     }
 
     init() {
@@ -42,7 +41,6 @@ export class Game {
         this.scoreManager.reset();
         this.missedCount = 0;
         this.lastGoblinPosition = null;
-        this.currentGoblinCell = null;
         this.startGameLoop();
     }
 
@@ -77,13 +75,11 @@ export class Game {
     onGoblinHit() {
         this.scoreManager.addScore(1);
         this.goblin.hide();
-        this.currentGoblinCell = null;
 
         if (this.currentGoblinTimeout) {
             clearTimeout(this.currentGoblinTimeout);
         }
 
-        this.spawnGoblin();
     }
 
     onMiss() {
@@ -91,8 +87,8 @@ export class Game {
     }
 
     onAutoMiss() {
+        this.goblin.hide();
         this.incrementMisses();
-        this.currentGoblinCell = null;
     }
 
     incrementMisses() {

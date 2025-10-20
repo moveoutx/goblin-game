@@ -56,7 +56,6 @@ h1 {
     justify-content: center;
     align-items: center;
     cursor: inherit;
-    font-size: 2rem;
     transition: all 0.2s;
 }
 
@@ -66,13 +65,15 @@ h1 {
 }
 
 .goblin {
-    font-size: 3rem;
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
     animation: appear 0.3s;
 }
 
 @keyframes appear {
-    from { transform: scale(0); }
-    to { transform: scale(1); }
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
 }
 
 .instructions {

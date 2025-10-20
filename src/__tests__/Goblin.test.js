@@ -1,5 +1,8 @@
 import { Goblin } from '../game/Goblin.js';
 
+// Mock для изображения
+jest.mock('../assets/goblin.png', () => 'test-goblin.png');
+
 describe('Goblin', () => {
     let goblin;
     let testCell;
@@ -10,10 +13,11 @@ describe('Goblin', () => {
         goblin = new Goblin();
     });
 
-    test('should create goblin element', () => {
+    test('should create goblin element as img tag', () => {
         expect(goblin.element).toBeDefined();
+        expect(goblin.element.tagName).toBe('IMG');
         expect(goblin.element.className).toBe('goblin');
-        expect(goblin.element.innerHTML).toBe('👺');
+        expect(goblin.element.alt).toBe('Goblin');
     });
 
     test('should show goblin in cell', () => {
@@ -36,7 +40,7 @@ describe('Goblin', () => {
     test('should handle multiple hide calls', () => {
         goblin.showInCell(testCell);
         goblin.hide();
-        goblin.hide();
+        goblin.hide(); // Повторный вызов не должен ломать
 
         expect(goblin.currentCell).toBeNull();
     });
